@@ -43,15 +43,18 @@ current branch is `main`; the merge queue only fast-forwards, which needs no com
    the branch state and the concrete reason; do not retry with smaller pieces.
 3. **Reviewer:** run `code-review` on `git diff main...crew/<ticket-id>` in that worktree, from a
    context separate from the developer's. Verdict: approved, or changes requested with findings.
-   Changes go back to the same developer; the reviewer never edits; each changes-requested verdict
-   counts as a block (step 5).
+   Changes go back to the same developer; the reviewer never edits. Fix the findings, rerun
+   affected checks and repeat review until approved or a concrete gate prevents further work.
+   There is no limit on review rounds or repeated blocks. Never stop or request confirmation
+   just because of the count.
 4. **Merge queue (PM, one branch at a time, no hand edits):** in the developer's worktree
    `git rebase main` (on conflict: `git rebase --abort`, the ticket goes back to its developer),
    run the repository's tests there, then `git -C <main-folder> merge --ff-only crew/<ticket-id>`,
    `git worktree remove` and delete the branch.
-5. **Blocked ticket:** the PM does not finish it. It rewrites it as a clearer ticket, or joins it
-   to another, and reassigns it. A second block on the same ticket stops the request, with the
-   reason recorded.
+5. **Blocked ticket:** the PM does not finish it. Record the cause and evidence. Clarify or
+   combine tickets and reassign as needed, then resume review. If a prerequisite is missing,
+   pause only dependent work and report what is needed. Respect explicit user stops,
+   authorization boundaries and required checks. Do not retry an unchanged failure blindly.
 
 ## Cycle QA
 

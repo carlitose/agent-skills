@@ -62,11 +62,13 @@ class CrewDeliverySkillTests(unittest.TestCase):
             "never make an agent wait for an acknowledgement",
             "do not retry with smaller pieces",
             "the PM does not finish it",
-            "each changes-requested verdict\n   counts as a block",
-            "A second block on the same ticket stops the request",
+            "There is no limit on review rounds or repeated blocks",
+            "until approved or a concrete gate prevents further work",
+            "Respect explicit user stops",
             "the reviewer runs `qa-test-plan` and the full tests\non main",
             "The\nrequest is done only when QA passes on main",
         )
+        self.assertNotIn("A second block on the same ticket stops the request", self.text)
 
 
 if __name__ == "__main__":
